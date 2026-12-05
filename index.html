@@ -3,20 +3,98 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TRAVEL</title>
+<title>ทริปของฉัน</title>
 <meta name="theme-color" content="#c8261c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ทริป">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="chongqing-2026-12/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="chongqing-2026-12/icon-180.png">
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#171010);--ink:light-dark(#241513,#f6ecea);--mute:light-dark(#7a6461,#b9a5a2);--line:light-dark(#eadcda,#3a2826)}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Sarabun,system-ui,sans-serif;padding:40px max(5vw,16px)}
-h1{font:700 40px/1.1 Prompt,sans-serif;margin:0 0 24px}
-a.trip{display:flex;justify-content:space-between;gap:16px;align-items:center;max-width:640px;padding:18px 20px;border:1px solid var(--line);border-left:6px solid #c8261c;border-radius:14px;color:inherit;text-decoration:none;margin-bottom:12px}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#171010);--ink:light-dark(#241513,#f6ecea);--mute:light-dark(#7a6461,#b9a5a2);--line:light-dark(#eadcda,#3a2826);--panel:light-dark(#fbf5f4,#221716);--red:#c8261c}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Sarabun,system-ui,sans-serif}
+header{background:var(--red);color:#fff;padding:clamp(28px,5vw,48px) max(5vw,16px)}
+h1{font:700 clamp(32px,6vw,48px)/1.1 Prompt,sans-serif;margin:0 auto;max-width:720px}
+main{padding:24px max(5vw,16px) 48px}
+.wrap{max-width:720px;margin:0 auto}
+h2{font:700 18px Prompt,sans-serif;margin:28px 0 10px;color:var(--mute)}
+a.trip{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:18px 20px;border:1px solid var(--line);border-left:6px solid var(--red);border-radius:14px;color:inherit;text-decoration:none;margin-bottom:12px;background:var(--panel)}
+a.trip.past{border-left-color:var(--mute);opacity:.8}
 a.trip b{font:700 20px Prompt,sans-serif;display:block}
-a.trip span{color:var(--mute);white-space:nowrap}
+a.trip .m{color:var(--mute);font-size:15px}
+a.trip .d{color:var(--mute);white-space:nowrap;text-align:right}
+a.trip:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button{font:600 16px Sarabun,sans-serif;min-height:48px;padding:0 20px;border-radius:24px;border:1px solid var(--red);background:var(--red);color:#fff;cursor:pointer}
+button.ghost{background:none;color:var(--ink);border-color:var(--line)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--panel);margin-bottom:12px}
+form .full{grid-column:1/-1}
+form label{display:grid;gap:4px;font-weight:600;font-size:15px}
+form input,form select{font:16px Sarabun,sans-serif;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+.err{color:#b3200f;font-size:15px;margin:0}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.note{color:var(--mute);font-size:14px;margin-top:24px}
+@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}a.trip{flex-wrap:wrap}}
 </style>
 </head>
 <body>
-<h1>ทริปของฉัน</h1>
-<a class="trip" href="chongqing-2026-12/"><div><b>ฉงชิ่ง</b>ทริปทำงาน · เช็กลิสต์ แผนรายวัน ก่อนบิน</div><span>7–13 ธ.ค. 2026</span></a>
+<header><h1>ทริปของฉัน</h1></header>
+<main><div class="wrap">
+<button id="newbtn">+ ทริปใหม่</button>
+<form id="nf" hidden novalidate>
+<label class="full">ชื่อทริป / เมือง<input id="fn" placeholder="เช่น โตเกียว"></label>
+<label>วันไป<input id="fs" type="date"></label>
+<label>วันกลับ<input id="fe" type="date"></label>
+<label>ประเภท<select id="ft"><option value="work">ทริปทำงาน</option><option value="leisure">ทริปเที่ยว</option></select></label>
+<label>สกุลเงินที่นั่น<select id="fc"><option value="CNY">หยวน (CNY)</option><option value="JPY">เยน (JPY)</option><option value="KRW">วอน (KRW)</option><option value="USD">ดอลลาร์ (USD)</option><option value="EUR">ยูโร (EUR)</option><option value="GBP">ปอนด์ (GBP)</option><option value="HKD">ดอลลาร์ฮ่องกง (HKD)</option><option value="TWD">ดอลลาร์ไต้หวัน (TWD)</option><option value="SGD">ดอลลาร์สิงคโปร์ (SGD)</option><option value="MYR">ริงกิต (MYR)</option><option value="VND">ด่ง (VND)</option><option value="THB">บาท (ในประเทศ)</option></select></label>
+<label class="full" style="display:flex;align-items:center;gap:8px;font-weight:400"><input type="checkbox" id="fw" checked style="width:20px;min-height:20px;accent-color:var(--red)"> เตรียมรายการของพื้นฐานให้ (แก้/ลบได้ทีหลัง)</label>
+<p class="err full" id="ferr" hidden></p>
+<div class="acts full"><button type="submit">สร้างทริป</button><button type="button" class="ghost" id="fcancel">ยกเลิก</button></div>
+</form>
+<h2>ทริปที่กำลังจะไป</h2><div id="up"></div>
+<h2 id="pasth" hidden>ทริปที่ผ่านมา</h2><div id="past"></div>
+<p class="note">ทริปที่สร้าง สิ่งที่ติ๊ก และค่าใช้จ่าย จะบันทึกไว้ในเบราว์เซอร์ของเครื่องนี้</p>
+</div></main>
+<script>
+{
+const KEY='travel-trips-v1';let db={trips:[]};
+try{db=JSON.parse(localStorage.getItem(KEY)||'null')||db}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MO=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const fmt=(s,e)=>{const a=pd(s),b=pd(e);return a.getMonth()===b.getMonth()&&a.getFullYear()===b.getFullYear()?`${a.getDate()}–${b.getDate()} ${MO[b.getMonth()]} ${b.getFullYear()}`:`${a.getDate()} ${MO[a.getMonth()]} – ${b.getDate()} ${MO[b.getMonth()]} ${b.getFullYear()}`};
+const now=new Date(),td=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+const all=[{name:'ฉงชิ่ง',start:'2026-12-07',end:'2026-12-13',type:'work',href:'chongqing-2026-12/',m:'เช็กลิสต์ · แผน · ก่อนบิน · ค่าใช้จ่าย'}]
+.concat(db.trips.map(t=>{const n=t.items.length,d=t.items.filter(i=>i.on).length;return{name:t.name,start:t.start,end:t.end,type:t.type,href:'trip.html?id='+encodeURIComponent(t.id),m:`เก็บของแล้ว ${d}/${n}`}}));
+const card=t=>`<a class="trip${t.end<td?' past':''}" href="${esc(t.href)}"><div><b>${esc(t.name)}</b><span class="m">${t.type==='work'?'ทริปทำงาน':'ทริปเที่ยว'} · ${esc(t.m)}</span></div><span class="d">${fmt(t.start,t.end)}</span></a>`;
+const up=all.filter(t=>t.end>=td).sort((a,b)=>a.start<b.start?-1:1),past=all.filter(t=>t.end<td).sort((a,b)=>a.start>b.start?-1:1);
+document.getElementById('up').innerHTML=up.map(card).join('')||'<p style="color:var(--mute)">ยังไม่มี กด "+ ทริปใหม่" เพื่อเริ่ม</p>';
+document.getElementById('past').innerHTML=past.map(card).join('');document.getElementById('pasth').hidden=!past.length;
+const nf=document.getElementById('nf'),nb=document.getElementById('newbtn');
+nb.addEventListener('click',()=>{nf.hidden=false;nb.hidden=true;document.getElementById('fn').focus()});
+document.getElementById('fcancel').addEventListener('click',()=>{nf.hidden=true;nb.hidden=false});
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function base(type,nights){const n=nights+1;const L=[
+['พาสปอร์ต','เอกสารและการเงิน','C'],['ตั๋วเครื่องบินไป-กลับ','เอกสารและการเงิน','C'],['ที่อยู่โรงแรมภาษาท้องถิ่น','เอกสารและการเงิน','c'],['เงินสดสกุลท้องถิ่น','เอกสารและการเงิน','C'],['บัตรเครดิต / เดบิต','เอกสารและการเงิน','C'],
+['สายชาร์จมือถือ','อุปกรณ์','c'],['พาวเวอร์แบงก์','อุปกรณ์','C'],['ปลั๊กแปลง','อุปกรณ์','b'],['eSIM / ซิมโรมมิ่ง','อุปกรณ์',''],
+['ชุดชั้นใน '+n+' ชุด','เสื้อผ้า','b'],['ถุงเท้า '+n+' คู่','เสื้อผ้า','b'],['ชุดนอน','เสื้อผ้า','b'],['รองเท้าเดินสบาย','เสื้อผ้า','b'],
+['แปรงสีฟัน','อาบน้ำ','b'],['ยาสีฟัน','อาบน้ำ','L'],['โฟมล้างหน้า','อาบน้ำ','L'],['ยาสระผม','อาบน้ำ','L'],['โลชั่น / ครีมทาผิว','อาบน้ำ','L'],
+['ยาพารา','ยา','c'],['ยาแก้แพ้','ยา','b'],['ยาแก้ท้องเสีย','ยา','b'],['ยาประจำตัว','ยา','c'],
+['ทิชชู่เปียก','อื่นๆ','b'],['ถุงใส่ผ้าใช้แล้ว','อื่นๆ','b']];
+if(type==='work')L.splice(9,0,['โน้ตบุ๊ก + ที่ชาร์จ','งาน','C'],['เอกสารงาน','งาน','c'],['นามบัตร','งาน','b']);
+return L.map(x=>({id:uid(),t:x[0],c:x[1],g:x[2],buy:false,on:false}))}
+const TODO=['เช็กวีซ่า / เอกสารเข้าประเทศ','แลกเงิน / ผูกบัตรกับแอปจ่ายเงิน','ซื้อ eSIM / ซิมโรมมิ่ง','ซื้อประกันเดินทาง','เช็กอินออนไลน์','ถ่ายรูปพาสปอร์ตเก็บในมือถือ'];
+nf.addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('fn').value.trim(),s=document.getElementById('fs').value,en=document.getElementById('fe').value,er=document.getElementById('ferr');
+const bad=!name?'ใส่ชื่อทริป':!s||!en?'เลือกวันไปและวันกลับ':en<s?'วันกลับต้องไม่ก่อนวันไป':(pd(en)-pd(s))/864e5>59?'ทริปยาวได้ไม่เกิน 60 วัน':'';
+if(bad){er.textContent=bad;er.hidden=false;return}
+const type=document.getElementById('ft').value,nights=Math.round((pd(en)-pd(s))/864e5);
+const t={id:uid(),name,start:s,end:en,type,cur:document.getElementById('fc').value,items:document.getElementById('fw').checked?base(type,nights):[],todo:TODO.map(x=>({id:uid(),t:x,on:false})),days:{}};
+db.trips.push(t);save();location.href='trip.html?id='+encodeURIComponent(t.id)});
+}
+</script>
 </body>
 </html>

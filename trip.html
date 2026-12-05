@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ทริป</title>
+<meta name="theme-color" content="#c8261c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="chongqing-2026-12/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="chongqing-2026-12/icon-180.png">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#171010);--ink:light-dark(#241513,#f6ecea);--mute:light-dark(#7a6461,#b9a5a2);--red:#c8261c;--line:light-dark(#eadcda,#3a2826);--panel:light-dark(#fbf5f4,#221716);--buy:light-dark(#b3200f,#ff8a7a);--buybg:light-dark(#fde7e3,#3b1a16)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,4vw,44px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--red);color:#fff}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:end}
+.back{display:inline-flex;align-items:center;min-height:44px;color:#fff;text-decoration:none;font-weight:600;font-size:15px;opacity:.9}
+h1{font:700 clamp(32px,6vw,52px)/1.05 Prompt,sans-serif;letter-spacing:-.02em;margin:0 0 8px}
+.sub{font-size:17px;margin:0}
+.figs{display:flex;gap:28px;flex-wrap:wrap}
+.fg b{display:block;font:700 clamp(36px,6vw,60px)/1 Prompt,sans-serif;white-space:nowrap}
+.fg span{font-size:14px}
+.meter{height:10px;border-radius:6px;background:rgba(255,255,255,.3);margin-top:20px;overflow:hidden}
+.meter i{display:block;height:100%;background:#fff;border-radius:6px;transition:width .4s}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+.tabs .wrap{display:flex;gap:4px;overflow-x:auto}
+.tabs a{flex:none;display:flex;align-items:center;gap:6px;min-height:52px;padding:0 10px;font:600 16px Prompt,sans-serif;color:var(--mute);text-decoration:none;border-bottom:3px solid transparent}
+.tabs a[aria-current=page]{color:var(--ink);border-color:var(--red)}
+.tabs .sh{display:none}
+@media(max-width:440px){.tabs .lg{display:none}.tabs .sh{display:inline}.tabs a{padding:0 6px;font-size:15px;gap:4px}.tabs small{font-size:12px;padding:0 5px}.tabs .wrap{gap:0}}
+.tabs small{font:600 13px Sarabun,sans-serif;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0 7px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;padding-top:20px}
+button,.btn{font:600 15px Sarabun,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding-top:16px}
+@media(min-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+section{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:16px 16px 8px}
+h2{font:700 20px/1.2 Prompt,sans-serif;margin:0 0 6px;display:flex;justify-content:space-between;gap:12px}
+h2 small{font:400 14px Sarabun,sans-serif;color:var(--mute)}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+li:first-child{border-top:0}
+li input[type=checkbox]{appearance:none;flex:none;width:26px;height:26px;margin:1px 0 0;border:2px solid var(--mute);border-radius:7px;cursor:pointer;display:grid;place-content:center;background:var(--bg)}
+li input:checked{background:var(--red);border-color:var(--red)}
+li input:checked::after{content:"";width:12px;height:7px;border:3px solid #fff;border-top:0;border-right:0;transform:translateY(-2px) rotate(-45deg)}
+li label{flex:1;cursor:pointer;padding-top:1px}
+li.on .t{color:var(--mute);text-decoration:line-through}
+.n{display:block;font-size:14px;color:var(--mute)}
+.tag{display:inline-block;font-size:13px;font-weight:600;line-height:1.4;padding:1px 8px;border-radius:10px;margin-left:6px;white-space:nowrap}
+.tb{background:var(--buybg);color:var(--buy)}
+li.on .tb{display:none}
+.lc{background:light-dark(#e2edfb,#16263a);color:light-dark(#1d5a9c,#8fbdf0)}
+.lk{background:light-dark(#e6f3ee,#13291f);color:light-dark(#1d6b4b,#86d0ae)}
+.lb{border:1px solid var(--line);color:var(--mute)}
+.del{flex:none;border:0;background:none;color:var(--mute);font-size:20px;width:44px;min-height:32px;padding:0;border-radius:8px}
+.empty{color:var(--mute);padding:16px 0}
+.add{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:20px;padding:16px;border:1px dashed var(--line);border-radius:14px}
+.add input:not([type=checkbox]),.add select,.day input{font:16px Sarabun,sans-serif;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.add .grow{flex:1 1 220px}
+.add label{display:flex;align-items:center;gap:6px;min-height:44px}
+.add input[type=checkbox]{width:20px;height:20px;accent-color:var(--red)}
+.primary{background:var(--red);color:#fff;border-color:var(--red)}
+.days{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding-top:20px}
+@media(min-width:900px){.days{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.day{display:grid;grid-template-columns:72px minmax(0,1fr);gap:6px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:16px}
+.dn{grid-row:span 3;text-align:center;border-right:1px solid var(--line);padding-right:12px}
+.dn b{display:block;font:700 40px/1 Prompt,sans-serif}
+.dn span{font-size:14px;color:var(--mute)}
+.day input{width:100%}
+.todo{padding-top:20px;max-width:720px}
+.danger{margin-top:40px;color:var(--buy);background:none}
+.missing{max-width:640px}
+@media(max-width:600px){.hd{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="band">
+<div class="wrap hd">
+<div><a class="back" href="./">← ทริปทั้งหมด</a><h1 id="tname">ทริป</h1><p class="sub" id="tsub"></p></div>
+<div class="figs" id="figs">
+<div class="fg"><b id="pct">0%</b><span>เก็บแล้ว <span id="cnt"></span></span></div>
+<div class="fg"><b id="buy">0</b><span>ต้องซื้อ</span></div>
+<div class="fg"><b id="days">–</b><span id="dl">วันก่อนบิน</span></div>
+</div>
+</div>
+<div class="wrap meter"><i id="mt" style="width:0"></i></div>
+</header>
+<nav class="tabs" aria-label="หน้า"><div class="wrap">
+<a href="#list" data-v="list">เช็กลิสต์ <small id="tc1"></small></a>
+<a href="#plan" data-v="plan"><span class="lg">แผนรายวัน</span><span class="sh">แผน</span></a>
+<a href="#todo" data-v="todo">ก่อนบิน <small id="tc3"></small></a>
+<a href="#money" data-v="money">ค่าใช้จ่าย</a>
+</div></nav>
+<main class="band" style="padding-top:0"><div class="wrap">
+<div id="v-list" class="view">
+<div class="bar" role="group" aria-label="ตัวกรอง">
+<button data-f="all" aria-pressed="true">ทั้งหมด</button>
+<button data-f="todo" aria-pressed="false">ยังไม่เก็บ</button>
+<button data-f="buy" aria-pressed="false">ต้องซื้อ</button>
+<button data-f="cab" aria-pressed="false">กระเป๋าถือขึ้นเครื่อง</button>
+<button data-f="hold" aria-pressed="false">กระเป๋าโหลด</button>
+</div>
+<div class="grid" id="grid"></div>
+<form class="add" id="addf">
+<input class="grow" id="ai" placeholder="เพิ่มของ เช่น แว่นกันแดด" aria-label="ชื่อของ">
+<input id="ac" list="cats" placeholder="หมวด" aria-label="หมวด" style="width:150px">
+<datalist id="cats"></datalist>
+<select id="ag" aria-label="กระเป๋า"><option value="">กระเป๋า: ไม่ระบุ</option><option value="C">ถือขึ้นเครื่องเท่านั้น</option><option value="c">ถือขึ้นเครื่องดีกว่า</option><option value="K">โหลดใต้เครื่อง</option><option value="L">โหลด ถ้าขวดเกิน 100 ml</option><option value="b">ได้ทั้งคู่</option></select>
+<label><input type="checkbox" id="ab"> ต้องซื้อ</label>
+<button class="primary" type="submit">เพิ่ม</button>
+</form>
+</div>
+<div id="v-plan" class="view" hidden><div class="days" id="dlist"></div></div>
+<div id="v-todo" class="view" hidden><div class="todo">
+<section><h2>ทำให้เสร็จก่อนบิน<small id="tdn"></small></h2><ul id="tlist"></ul></section>
+<form class="add" id="todof"><input class="grow" id="ti" placeholder="เพิ่มสิ่งที่ต้องทำ" aria-label="สิ่งที่ต้องทำ"><button class="primary" type="submit">เพิ่ม</button></form>
+</div></div>
+<div id="v-money" class="view" hidden></div>
+<button class="danger" id="deltrip">ลบทริปนี้</button>
+</div></main>
+<script src="expenses.js"></script>
+<script>
+{
+const KEY='travel-trips-v1';
+let db={trips:[]};
+try{db=JSON.parse(localStorage.getItem(KEY)||'null')||db}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const id=new URLSearchParams(location.search).get('id');
+const T=db.trips.find(t=>t.id===id);
+const main=document.querySelector('main .wrap');
+if(!T){document.querySelector('.tabs').hidden=true;document.getElementById('figs').hidden=true;document.querySelector('.meter').hidden=true;
+main.innerHTML='<p class="empty missing">ไม่พบทริปนี้ในเครื่องนี้ ทริปที่สร้างในแอปจะบันทึกไว้ในเบราว์เซอร์ของเครื่องที่สร้างเท่านั้น</p><a class="btn" href="./" style="display:inline-flex;align-items:center;text-decoration:none">กลับหน้าทริปทั้งหมด</a>';}
+else{
+const WD=['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'],MO=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const s0=pd(T.start),s1=pd(T.end);const nd=Math.round((s1-s0)/864e5)+1;
+const fmt=(a,b)=>a.getMonth()===b.getMonth()&&a.getFullYear()===b.getFullYear()?`${a.getDate()}–${b.getDate()} ${MO[b.getMonth()]} ${b.getFullYear()}`:`${a.getDate()} ${MO[a.getMonth()]} – ${b.getDate()} ${MO[b.getMonth()]} ${b.getFullYear()}`;
+document.title=T.name;document.getElementById('tname').textContent=T.name;
+document.getElementById('tsub').textContent=`${fmt(s0,s1)} · ${T.type==='work'?'ทริปทำงาน':'ทริปเที่ยว'} ${nd} วัน ${nd-1} คืน`;
+const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());const dd=Math.round((s0-today)/864e5);
+const de=document.getElementById('days'),dl=document.getElementById('dl');
+if(dd>0)de.textContent=dd;else if(dd===0){de.textContent='วันนี้';dl.textContent='บินแล้ว!'}else if(today<=s1){de.textContent='✈';dl.textContent='เดินทางอยู่'}else{de.textContent='✓';dl.textContent='จบทริปแล้ว'}
+const LT={C:['lc','ถือขึ้นเครื่องเท่านั้น'],c:['lc','ถือขึ้นเครื่องดีกว่า'],K:['lk','โหลดใต้เครื่อง'],L:['lk','โหลด ถ้าขวดเกิน 100 ml'],b:['lb','ได้ทั้งคู่']};
+let flt='all';const grid=document.getElementById('grid');
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function render(){
+const cats=[];T.items.forEach(i=>{if(!cats.includes(i.c))cats.push(i.c)});
+document.getElementById('cats').innerHTML=cats.map(c=>`<option value="${esc(c)}">`).join('');
+const show=i=>flt==='all'||(flt==='todo'&&!i.on)||(flt==='buy'&&i.buy&&!i.on)||(flt==='cab'&&/[Cc]/.test(i.g||''))||(flt==='hold'&&/[KL]/.test(i.g||''));
+grid.innerHTML=cats.map(c=>{const l=T.items.filter(i=>i.c===c),sh=l.filter(show);if(!sh.length)return '';
+return `<section><h2>${esc(c)}<small>${l.filter(i=>i.on).length}/${l.length}</small></h2><ul>${sh.map(i=>`<li class="${i.on?'on':''}"><input type="checkbox" id="i${i.id}" data-id="${i.id}" ${i.on?'checked':''}><label for="i${i.id}"><span class="t">${esc(i.t)}</span>${i.buy?'<span class="tag tb">ต้องซื้อ</span>':''}${i.g&&LT[i.g]?`<span class="tag ${LT[i.g][0]}">${LT[i.g][1]}</span>`:''}</label><button class="del" data-del="${i.id}" aria-label="ลบ ${esc(i.t)}">×</button></li>`).join('')}</ul></section>`}).join('')||'<p class="empty">ไม่มีรายการ</p>';
+const tot=T.items.length,done=T.items.filter(i=>i.on).length,p=tot?Math.round(done/tot*100):0;
+document.getElementById('pct').textContent=p+'%';document.getElementById('cnt').textContent=done+'/'+tot;
+document.getElementById('buy').textContent=T.items.filter(i=>i.buy&&!i.on).length;
+document.getElementById('mt').style.width=p+'%';document.getElementById('tc1').textContent=done+'/'+tot;
+}
+grid.addEventListener('change',e=>{const it=T.items.find(i=>i.id===e.target.dataset.id);if(!it)return;it.on=e.target.checked;save();render()});
+grid.addEventListener('click',e=>{const d=e.target.dataset&&e.target.dataset.del;if(!d)return;T.items=T.items.filter(i=>i.id!==d);save();render()});
+document.querySelectorAll('.bar [data-f]').forEach(b=>b.addEventListener('click',()=>{flt=b.dataset.f;document.querySelectorAll('.bar [data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));render()}));
+document.getElementById('addf').addEventListener('submit',e=>{e.preventDefault();const t=document.getElementById('ai').value.trim();if(!t)return;
+T.items.push({id:uid(),t,c:document.getElementById('ac').value.trim()||'อื่นๆ',g:document.getElementById('ag').value,buy:document.getElementById('ab').checked,on:false});
+document.getElementById('ai').value='';document.getElementById('ab').checked=false;save();render()});
+const dlist=document.getElementById('dlist');T.days=T.days||{};
+let h='';for(let i=0;i<nd&&i<60;i++){const d=new Date(s0.getFullYear(),s0.getMonth(),s0.getDate()+i),k=ds(d),v=T.days[k]||{};
+h+=`<div class="day"><div class="dn"><b>${d.getDate()}</b><span>${WD[d.getDay()]} ${MO[d.getMonth()]}</span></div><input data-k="${k}" data-f="plan" placeholder="${i===0?'บินไป':i===nd-1?'บินกลับ':'แผนวันนี้'}" aria-label="แผน ${k}" value="${esc(v.plan||'')}"><input data-k="${k}" data-f="outfit" placeholder="ชุด" aria-label="ชุด ${k}" value="${esc(v.outfit||'')}"><input data-k="${k}" data-f="note" placeholder="เวลาบิน / นัด / หมายเหตุ" aria-label="หมายเหตุ ${k}" value="${esc(v.note||'')}"></div>`}
+dlist.innerHTML=h;
+dlist.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;T.days[k]=T.days[k]||{};T.days[k][e.target.dataset.f]=e.target.value;save()});
+const tl=document.getElementById('tlist');
+function renderTodo(){const d=T.todo.filter(x=>x.on).length;
+tl.innerHTML=T.todo.map(x=>`<li class="${x.on?'on':''}"><input type="checkbox" id="t${x.id}" data-t="${x.id}" ${x.on?'checked':''}><label for="t${x.id}"><span class="t">${esc(x.t)}</span></label><button class="del" data-tdel="${x.id}" aria-label="ลบ ${esc(x.t)}">×</button></li>`).join('')||'<li class="empty">ยังไม่มีรายการ</li>';
+document.getElementById('tdn').textContent=d+'/'+T.todo.length;document.getElementById('tc3').textContent=d+'/'+T.todo.length}
+tl.addEventListener('change',e=>{const x=T.todo.find(y=>y.id===e.target.dataset.t);if(!x)return;x.on=e.target.checked;save();renderTodo()});
+tl.addEventListener('click',e=>{const d=e.target.dataset&&e.target.dataset.tdel;if(!d)return;T.todo=T.todo.filter(y=>y.id!==d);save();renderTodo()});
+document.getElementById('todof').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('ti').value.trim();if(!v)return;T.todo.push({id:uid(),t:v,on:false});document.getElementById('ti').value='';save();renderTodo()});
+const dt=document.getElementById('deltrip');let armed=0;
+dt.addEventListener('click',()=>{if(!armed){armed=1;dt.textContent='กดอีกครั้งเพื่อยืนยันการลบ';setTimeout(()=>{armed=0;dt.textContent='ลบทริปนี้'},3000);return}
+db.trips=db.trips.filter(t=>t.id!==T.id);save();try{localStorage.removeItem('travel-exp-'+T.id)}catch(e){}location.href='./'});
+function route(){const v=['list','plan','todo','money'].includes(location.hash.slice(1))?location.hash.slice(1):'list';
+document.querySelectorAll('.view').forEach(x=>x.hidden=x.id!=='v-'+v);
+document.querySelectorAll('.tabs a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+window.addEventListener('hashchange',route);
+mountExpenses(document.getElementById('v-money'),T.id,{start:T.start,end:T.end,cur:T.cur||'THB'});
+render();renderTodo();route();
+}
+}
+</script>
+</body>
+</html>

@@ -23,6 +23,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#171010);--ink:light-dark(#241513,#f6ecea);--mute:light-dark(#7a6461,#b9a5a2);--red:#c8261c;--line:light-dark(#eadcda,#3a2826);--panel:light-dark(#fbf5f4,#221716);--buy:light-dark(#b3200f,#ff8a7a);--buybg:light-dark(#fde7e3,#3b1a16)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
@@ -87,6 +88,8 @@ li.on .tb{display:none}
 .tabs .wrap{display:flex;gap:4px;overflow-x:auto}
 .tabs a{flex:none;display:flex;align-items:center;gap:6px;min-height:52px;padding:0 10px;font:600 16px Prompt,sans-serif;color:var(--mute);text-decoration:none;border-bottom:3px solid transparent}
 .tabs a[aria-current=page]{color:var(--ink);border-color:var(--red)}
+.tabs .sh{display:none}
+@media(max-width:440px){.tabs .lg{display:none}.tabs .sh{display:inline}.tabs a{padding:0 6px;font-size:15px;gap:4px}.tabs small{font-size:12px;padding:0 5px}.tabs .wrap{gap:0}}
 .tabs small{font:600 13px Sarabun,sans-serif;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0 7px}
 .days{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding-top:20px}
 @media(min-width:900px){.days{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -130,8 +133,9 @@ li.on .tb{display:none}
 </header>
 <nav class="tabs" aria-label="หน้า"><div class="wrap">
 <a href="#list" data-v="list">เช็กลิสต์ <small id="tc1"></small></a>
-<a href="#plan" data-v="plan">แผนรายวัน</a>
+<a href="#plan" data-v="plan"><span class="lg">แผนรายวัน</span><span class="sh">แผน</span></a>
 <a href="#todo" data-v="todo">ก่อนบิน <small id="tc3"></small></a>
+<a href="#money" data-v="money">ค่าใช้จ่าย</a>
 </div></nav>
 
 <main class="band" style="padding-top:0">
@@ -179,10 +183,12 @@ li.on .tb{display:none}
 </div>
 <div id="v-plan" class="view" hidden><div class="days" id="days-list"></div></div>
 <div id="v-todo" class="view" hidden><div class="todo"><section><h2>ทำให้เสร็จก่อนบิน 7 ธ.ค.<small id="tdn"></small></h2><ul id="todo-list"></ul></section></div></div>
+<div id="v-money" class="view" hidden></div>
 <p class="foot">ติ๊กเมื่อเก็บของลงกระเป๋าแล้ว · ป้าย "ต้องซื้อ" คือของที่ยังไม่มี จะหายไปเมื่อติ๊ก · เพิ่มเอง/ลบได้ · บันทึกไว้ในเบราว์เซอร์เครื่องนี้</p>
 </div>
 </main>
 
+<script src="../expenses.js"></script>
 <script>
 {
 const B='buy',R='rec';
@@ -262,11 +268,12 @@ todoUl.addEventListener('change',e=>{const i=e.target.dataset.td;if(i==null)retu
 const dl2=document.getElementById('days-list');
 dl2.innerHTML=DAYS.map(d=>`<div class="day${d[0]===12?' off':''}"><div class="dn"><b>${d[0]}</b><span>${d[1]} ธ.ค.</span></div><div class="dp">${esc(d[3])}</div><div class="do">${esc(d[2])}</div><div><input id="note${d[0]}" data-note="${d[0]}" placeholder="เวลาบิน / นัด / หมายเหตุ" aria-label="หมายเหตุวันที่ ${d[0]}"></div></div>`).join('');
 dl2.querySelectorAll('[data-note]').forEach(x=>{x.value=st.notes[x.dataset.note]||'';x.addEventListener('input',()=>{st.notes[x.dataset.note]=x.value;save()})});
-function route(){const v=['list','plan','todo'].includes(location.hash.slice(1))?location.hash.slice(1):'list';
+function route(){const v=['list','plan','todo','money'].includes(location.hash.slice(1))?location.hash.slice(1):'list';
 document.querySelectorAll('.view').forEach(x=>x.hidden=x.id!=='v-'+v);
 document.querySelectorAll('.tabs a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
 document.querySelector('.foot').hidden=v!=='list'}
 window.addEventListener('hashchange',route);
+mountExpenses(document.getElementById('v-money'),'chongqing-2026-12',{start:'2026-12-07',end:'2026-12-13',cur:'CNY',rate:4.8});
 render();renderTodo();route();
 }
 </script>
