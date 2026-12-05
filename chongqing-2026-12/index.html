@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เช็กลิสต์ฉงชิ่ง</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday travel prep, warm and practical
+   IDEA a luggage tag for a Chongqing trip: chili-red band, layered foggy hills
+   PICTURE red band with misty mountain city silhouette, big packed % and countdown
+   COLOUR chili red #c8261c band, white ground, ink #241513, accent fog blue-grey for done
+   TYPE Prompt 700 display + Sarabun text
+   LAYOUT band on top with title + figures; filters; categories as one column of lists (two columns ≥900px) */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#171010);--ink:light-dark(#241513,#f6ecea);--mute:light-dark(#7a6461,#b9a5a2);--red:#c8261c;--line:light-dark(#eadcda,#3a2826);--panel:light-dark(#fbf5f4,#221716);--buy:light-dark(#b3200f,#ff8a7a);--buybg:light-dark(#fde7e3,#3b1a16)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{position:relative;background:var(--red);color:#fff;overflow:hidden}
+header svg{position:absolute;inset:auto 0 0 0;width:100%;height:70%;pointer-events:none}
+.hd{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 32px;align-items:end}
+h1{font:700 clamp(32px,6vw,52px)/1.05 Prompt,sans-serif;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+.sub{font-size:17px;opacity:.95;margin:0}
+.figs{display:flex;gap:28px;flex-wrap:wrap}
+.fg b{display:block;font:700 clamp(40px,7vw,64px)/1 Prompt,sans-serif;white-space:nowrap}
+.fg span{font-size:14px;opacity:.95}
+.meter{position:relative;height:10px;border-radius:6px;background:rgba(255,255,255,.3);margin-top:22px;overflow:hidden}
+.meter i{position:absolute;inset:0 auto 0 0;background:#fff;border-radius:6px;transition:width .4s}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding-top:20px;padding-bottom:4px}
+.bar button,.add button{font:600 15px Sarabun,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar .rs{margin-left:auto;background:none;color:var(--mute)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding-top:16px}
+@media(min-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+section{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:16px 16px 8px}
+h2{font:700 20px/1.2 Prompt,sans-serif;margin:0 0 6px;display:flex;justify-content:space-between;gap:12px}
+h2 small{font:400 14px Sarabun,sans-serif;color:var(--mute);white-space:nowrap}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+li:first-child{border-top:0}
+li input{appearance:none;flex:none;width:26px;height:26px;margin:1px 0 0;border:2px solid var(--mute);border-radius:7px;cursor:pointer;display:grid;place-content:center;background:var(--bg)}
+li input:checked{background:var(--red);border-color:var(--red)}
+li input:checked::after{content:"";width:12px;height:7px;border:3px solid #fff;border-top:0;border-right:0;transform:translateY(-2px) rotate(-45deg)}
+li label{flex:1;cursor:pointer;padding-top:1px}
+li.on label .t{color:var(--mute);text-decoration:line-through}
+.n{display:block;font-size:14px;color:var(--mute)}
+.tag{display:inline-block;font-size:13px;font-weight:600;line-height:1.4;padding:1px 8px;border-radius:10px;margin-left:6px;white-space:nowrap;vertical-align:1px}
+.tb{background:var(--buybg);color:var(--buy)}
+.tn{border:1px solid var(--line);color:var(--mute)}
+li.on .tb{display:none}
+.lg{display:inline-block;font-size:13px;font-weight:600;line-height:1.4;padding:1px 8px;border-radius:10px;margin-left:6px;white-space:nowrap;vertical-align:1px}
+.lc{background:light-dark(#e2edfb,#16263a);color:light-dark(#1d5a9c,#8fbdf0)}
+.lk{background:light-dark(#e6f3ee,#13291f);color:light-dark(#1d6b4b,#86d0ae)}
+.lb{border:1px solid var(--line);color:var(--mute)}
+.del{flex:none;border:0;background:none;color:var(--mute);font-size:20px;width:44px;height:32px;cursor:pointer}
+.empty{color:var(--mute);padding:10px 0;font-size:15px}
+.add{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px;padding:16px;border:1px dashed var(--line);border-radius:14px}
+.add input,.add select{font:16px Sarabun,sans-serif;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.add input{flex:1 1 220px}
+.add button{background:var(--red);color:#fff;border-color:var(--red)}
+.rm{margin-top:32px}
+.rm h2{font-size:24px;margin-bottom:4px;display:block}
+.rm .lead{margin:0 0 16px;color:var(--mute)}
+.rg{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media(min-width:900px){.rg{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}}
+.rc{border-radius:14px;padding:16px;border:1px solid var(--line);background:var(--panel)}
+.rc h3{font:700 18px/1.25 Prompt,sans-serif;margin:0 0 8px;display:flex;align-items:center;gap:10px}
+.rc h3 i{flex:none;width:14px;height:14px;border-radius:50%}
+.rc li{display:block;padding:8px 0;font-size:15px}
+.rc li b{font-weight:600}
+.k1 h3 i{background:var(--red)}.k2 h3 i{background:#2f6fb5}.k3 h3 i{background:var(--mute)}
+.tip{margin:16px 0 0;padding:12px 16px;border-left:4px solid var(--red);background:var(--buybg);border-radius:0 10px 10px 0;font-size:15px}
+.foot{color:var(--mute);font-size:14px;padding-top:8px}
+@media(max-width:600px){.hd{grid-template-columns:minmax(0,1fr)}.bar .rs{margin-left:0}}
+</style>
+</head>
+<body>
+<header class="band">
+<svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<path d="M0 190 C150 120 260 170 380 130 S620 90 760 140 S1020 100 1200 150 V300 H0Z" fill="#fff" opacity=".10"/>
+<g fill="#7d130c" opacity=".35" id="city"></g>
+<path d="M0 240 C180 200 300 250 470 215 S800 190 940 230 S1120 210 1200 225 V300 H0Z" fill="#8f150d" opacity=".55"/>
+<path d="M0 280 C220 255 420 290 640 268 S1000 262 1200 275 V300 H0Z" fill="#6c0f09" opacity=".7"/>
+</svg>
+<div class="wrap hd">
+<div>
+<h1>เช็กลิสต์ฉงชิ่ง</h1>
+<p class="sub">7–13 ธ.ค. 2026 · ทริปทำงาน 7 วัน 6 คืน</p>
+</div>
+<div class="figs">
+<div class="fg"><b id="pct">0%</b><span>เก็บแล้ว <span id="cnt"></span></span></div>
+<div class="fg"><b id="buy">0</b><span>ต้องซื้อ</span></div>
+<div class="fg"><b id="days">–</b><span id="dl">วันก่อนบิน</span></div>
+</div>
+</div>
+<div class="wrap meter"><i id="mt" style="width:0"></i></div>
+</header>
+
+<main class="band" style="padding-top:0">
+<div class="wrap">
+<div class="bar" role="group" aria-label="ตัวกรอง">
+<button data-f="all" aria-pressed="true">ทั้งหมด</button>
+<button data-f="todo" aria-pressed="false">ยังไม่เก็บ</button>
+<button data-f="buy" aria-pressed="false">ต้องซื้อ</button>
+<button data-f="cab" aria-pressed="false">กระเป๋าถือขึ้นเครื่อง</button>
+<button data-f="hold" aria-pressed="false">กระเป๋าโหลด</button>
+<button class="rs" id="reset">ล้างที่ติ๊ก</button>
+</div>
+<div class="grid" id="grid"></div>
+<form class="add" id="addf">
+<input id="addt" placeholder="เพิ่มรายการ เช่น แว่นกันแดด" aria-label="ชื่อรายการ">
+<select id="addc" aria-label="หมวด"></select>
+<button type="submit">เพิ่ม</button>
+</form>
+<section class="rm" aria-labelledby="rmh" style="border:0;background:none;padding:0">
+<h2 id="rmh">หมายเหตุ: ถือขึ้นเครื่อง หรือ โหลดใต้เครื่อง</h2>
+<p class="lead">ตามกฎทั่วไปของสายการบินและด่านความปลอดภัยของจีน ควรเช็กกฎของสายการบินที่ใช้อีกครั้ง</p>
+<div class="rg">
+<div class="rc k1"><h3><i></i>ต้องถือขึ้นเครื่อง ห้ามโหลด</h3><ul>
+<li><b>พาวเวอร์แบงก์ และแบตเตอรี่สำรองทุกชนิด</b><span class="n">ต้องมีเครื่องหมาย 3C และระบุความจุชัดเจน ไม่เกิน 100Wh (ประมาณ 27,000 mAh) ถือได้เลย ถ้าเกินต้องขออนุญาตสายการบิน ห้ามใช้ชาร์จระหว่างบิน</span></li>
+<li><b>พาสปอร์ต ตั๋ว เงินสด บัตร</b><span class="n">เอกสารและของมีค่าเก็บติดตัวเสมอ</span></li>
+<li><b>โน้ตบุ๊ก มือถือ</b><span class="n">อุปกรณ์ที่มีแบตลิเธียมควรถือขึ้นเครื่อง เจ้าหน้าที่ด่านตรวจอาจให้หยิบโน้ตบุ๊กออกมาสแกน</span></li>
+<li><b>ยาประจำตัวที่ต้องใช้</b><span class="n">แบ่งยาสำหรับ 1–2 วันไว้กับตัว เผื่อกระเป๋าโหลดมาช้า ใส่ในแผงหรือกล่องเดิม</span></li>
+</ul></div>
+<div class="rc k2"><h3><i></i>ควรโหลดใต้เครื่อง</h3><ul>
+<li><b>ของเหลวที่เกิน 100 ml ต่อขวด</b><span class="n">โฟมล้างหน้า, โลชั่น, ครีมอาบน้ำ, ยาสระผม, ครีมนวดผม, น้ำยาบ้วนปาก, ครีมทาผิว</span></li>
+<li><b>กรรไกรตัดเล็บ</b><span class="n">ด่านจีนตรวจของมีคมเข้ม ถ้าอยู่ในกระเป๋าถืออาจโดนยึด</span></li>
+<li><b>ของฝากจากฉงชิ่ง เช่น ซุปหม้อไฟ น้ำมันพริก</b><span class="n">เป็นของเหลว/เจล ต้องโหลดขากลับ และห่อกันรั่วให้ดี</span></li>
+</ul></div>
+<div class="rc k3"><h3><i></i>ได้ทั้งสองแบบ</h3><ul>
+<li><b>เสื้อผ้า รองเท้า ร่มพับ</b><span class="n">ถือเสื้อโค้ทขึ้นเครื่องไว้ ลงเครื่องจะหนาวทันที</span></li>
+<li><b>สายชาร์จ ปลั๊กแปลง</b><span class="n">ไม่มีแบตเตอรี่ อยู่ในกระเป๋าไหนก็ได้</span></li>
+<li><b>ยาเม็ด, Fiber, ทิชชู่</b></li>
+<li><b>แป้งพับ, แป้งฝุ่น, ลิปสติก, ลิปมัน, ดินสอเขียนคิ้ว, ยาสีฟัน แปรงสีฟัน</b><span class="n">ของแข็งไม่ติดกฎของเหลว ส่วนยาสีฟันต้องเป็นหลอดไม่เกิน 100 ml</span></li>
+<li><b>น้ำตบ, ครีม, ครีมกันแดด, รองพื้น, Primer</b><span class="n">ถือขึ้นเครื่องได้ถ้าขวดละไม่เกิน 100 ml ใส่ถุงใสซิปล็อกใบเดียว รวมไม่เกิน 1 ลิตร</span></li>
+</ul></div>
+</div>
+<p class="tip">ห้ามนำไฟแช็กและไม้ขีดไฟไปจีน ทั้งถือขึ้นเครื่องและโหลด</p>
+</section>
+<p class="foot">ติ๊กเมื่อเก็บของลงกระเป๋าแล้ว · ป้าย "ต้องซื้อ" คือของที่ยังไม่มี จะหายไปเมื่อติ๊ก · เพิ่มเอง/ลบได้ · บันทึกไว้ในเบราว์เซอร์เครื่องนี้</p>
+</div>
+</main>
+
+<script>
+{
+const B='buy',R='rec';
+const CATS=[
+['เอกสารและการเงิน',[
+['พาสปอร์ต','อายุเหลือเกิน 6 เดือน',R],['ถ่ายรูปพาสปอร์ตเก็บในมือถือ','',R],['ตั๋วเครื่องบินไป-กลับ','',R],['ชื่อและที่อยู่โรงแรมเป็นภาษาจีน','ไว้โชว์คนขับแท็กซี่',R],['เงินหยวนสด 500–1,000 หยวน','',B+' '+R],['ผูกบัตรกับ Alipay / WeChat','ลองสแกนจ่ายดู 1 ครั้ง',R],['แจ้งธนาคารว่าจะใช้บัตรต่างประเทศ','',R],['บัตรขาเข้า (Arrival Card)','กรอกออนไลน์ หรือที่สนามบิน',R]]],
+['มือถือและอุปกรณ์',[
+['eSIM / ซิมโรมมิ่ง','ติดตั้งให้เสร็จก่อนบิน',B+' '+R],['สายชาร์จมือถือ','',R],['พาวเวอร์แบงก์ มี 3C','ถือขึ้นเครื่องเท่านั้น',B+' '+R],['ปลั๊กแปลง Universal','',B+' '+R],['แอป Amap, DiDi, Google Translate','ดาวน์โหลดภาษาจีนออฟไลน์',R]]],
+['งาน',[
+['โน้ตบุ๊ก + ที่ชาร์จ','',R],['เอกสารงาน','',R],['นามบัตร','',R],['ปากกา','ใช้กรอกบัตรขาเข้าด้วย',R]]],
+['เสื้อผ้า',[
+['ชุดนอน 3 ชุด','','',1],['เข็มขัด','','',1],['ชุดเดินทาง 7 ธ.ค.','ใส่สบาย ถือโค้ทขึ้นเครื่อง',R],['ชุดทำงาน 8 ธ.ค.',''],['ชุดทำงาน 9 ธ.ค.',''],['สูท + ชุดทำงาน 10 ธ.ค.',''],['ชุดทำงาน 11 ธ.ค.',''],['ชุดเที่ยว 12 ธ.ค.',''],['ชุดกลับบ้าน 13 ธ.ค.',''],
+['เสื้อโค้ทกันหนาว กันลม','ฉงชิ่ง 6–12°C ชื้น',R],['ฮีทเทค / เสื้อตัวใน 2–3 ชุด','',B+' '+R],['ผ้าพันคอ','',R],['ชุดชั้นใน 7 ชุด','',R],['ถุงเท้า 7 คู่','',R],['รองเท้าเดินสบาย','เมืองภูเขา บันไดเยอะ',R],['รองเท้าคัทชู','',R],['ร่มพับ','',B+' '+R]]],
+['อาบน้ำ',[
+['โฟมล้างหน้า','','',1],['โลชั่น','','',1],['ครีมอาบน้ำ','','',1],['ยาสระผม','','',1],['ครีมนวดผม','','',1],['ยาสีฟัน','','',1],['แปรงสีฟัน','','',1],['น้ำยาบ้วนปาก','','',1],['ครีมทาผิว','','',1],['ผ้าเช็ดตัว',''],['หมวกอาบน้ำ','',B],['หวี / ยางมัดผม','',R],['แฮนด์ครีม','ห้องแอร์ลมร้อนทำให้ผิวแห้ง',R],['กรรไกรตัดเล็บ','ใส่กระเป๋าโหลด ด่านจีนตรวจของมีคมเข้ม']]],
+['ยา',[
+['ยาพารา','','',1],['ยาแก้เจ็บคอ',''],['ยาแก้แพ้แบบไม่ง่วง','',B],['ยาปรับทางเดินอาหาร','',B],['ยาช่วยย่อย','',B],['Fiber',''],['ยาแก้ท้องเสีย + ผงเกลือแร่','เผื่อหม้อไฟหมาล่า',B+' '+R]]],
+['แต่งหน้า',[
+['ครีมทาหน้า','น้ำตบ / ครีม / ครีมกันแดด'],['รองพื้น',''],['Primer',''],['แป้งฝุ่น','',B],['แป้งพับ',''],['ลิปมัน',''],['ลิปสติก',''],['ดินสอเขียนคิ้ว','','',1],['สำลีปั่นหู','','',1]]],
+['อื่นๆ',[
+['ทิชชู่แห้ง',''],['ทิชชู่เปียก 6 ห่อ',''],['ถุงใส่ผ้าใช้แล้ว','',R],['ขวดเล็กแบ่งของเหลว','ถือขึ้นเครื่องได้ขวดละไม่เกิน 100 ml',B+' '+R]]]
+];
+const LUG={'พาสปอร์ต':'C','ตั๋วเครื่องบินไป-กลับ':'C','ชื่อและที่อยู่โรงแรมเป็นภาษาจีน':'c','เงินหยวนสด 500–1,000 หยวน':'C',
+'สายชาร์จมือถือ':'c','พาวเวอร์แบงก์ มี 3C':'C','ปลั๊กแปลง Universal':'b',
+'โน้ตบุ๊ก + ที่ชาร์จ':'C','เอกสารงาน':'c','นามบัตร':'b','ปากกา':'c',
+'ชุดนอน 3 ชุด':'b','เข็มขัด':'b','ชุดทำงาน 8 ธ.ค.':'b','ชุดทำงาน 9 ธ.ค.':'b','สูท + ชุดทำงาน 10 ธ.ค.':'b','ชุดทำงาน 11 ธ.ค.':'b','ชุดเที่ยว 12 ธ.ค.':'b','ชุดกลับบ้าน 13 ธ.ค.':'b',
+'เสื้อโค้ทกันหนาว กันลม':'c','ฮีทเทค / เสื้อตัวใน 2–3 ชุด':'b','ผ้าพันคอ':'b','ชุดชั้นใน 7 ชุด':'b','ถุงเท้า 7 คู่':'b','รองเท้าเดินสบาย':'b','รองเท้าคัทชู':'b','ร่มพับ':'b',
+'โฟมล้างหน้า':'L','โลชั่น':'L','ครีมอาบน้ำ':'L','ยาสระผม':'L','ครีมนวดผม':'L','ยาสีฟัน':'L','แปรงสีฟัน':'b','น้ำยาบ้วนปาก':'L','ครีมทาผิว':'L','ผ้าเช็ดตัว':'b','หมวกอาบน้ำ':'b','หวี / ยางมัดผม':'b','แฮนด์ครีม':'L','กรรไกรตัดเล็บ':'K',
+'ยาพารา':'c','ยาแก้เจ็บคอ':'b','ยาแก้แพ้แบบไม่ง่วง':'b','ยาปรับทางเดินอาหาร':'b','ยาช่วยย่อย':'b','Fiber':'b','ยาแก้ท้องเสีย + ผงเกลือแร่':'b',
+'ครีมทาหน้า':'L','รองพื้น':'L','Primer':'L','แป้งฝุ่น':'b','แป้งพับ':'b','ลิปมัน':'b','ลิปสติก':'b','ดินสอเขียนคิ้ว':'b','สำลีปั่นหู':'b',
+'ทิชชู่แห้ง':'b','ทิชชู่เปียก 6 ห่อ':'b','ถุงใส่ผ้าใช้แล้ว':'b','ขวดเล็กแบ่งของเหลว':'c'};
+const LT={C:['lc','ถือขึ้นเครื่องเท่านั้น'],c:['lc','ถือขึ้นเครื่องดีกว่า'],K:['lk','โหลดใต้เครื่อง'],L:['lk','โหลด ถ้าขวดเกิน 100 ml'],b:['lb','ได้ทั้งคู่']};
+const KEY='cq-checklist-v1';
+let st={on:{},extra:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)st=s;else CATS.forEach((c,ci)=>c[1].forEach((it,ii)=>{if(it[3])st.on[ci+'-'+ii]=1}))}catch(e){CATS.forEach((c,ci)=>c[1].forEach((it,ii)=>{if(it[3])st.on[ci+'-'+ii]=1}))}
+st.extra=st.extra||[];
+let flt='all';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const items=()=>CATS.map((c,ci)=>c[1].map((it,ii)=>({id:ci+'-'+ii,t:it[0],n:it[1],f:it[2]||'',g:LUG[it[0]]||''})).concat(st.extra.filter(x=>x.c===ci).map(x=>({id:x.id,t:x.t,n:'',f:'',x:1}))));
+const grid=document.getElementById('grid');
+function render(){
+const all=items();let tot=0,done=0,buy=0;
+grid.innerHTML=CATS.map((c,ci)=>{
+const list=all[ci];const d=list.filter(i=>st.on[i.id]).length;tot+=list.length;done+=d;
+buy+=list.filter(i=>i.f.includes(B)&&!st.on[i.id]).length;
+const shown=list.filter(i=>flt==='all'||(flt==='todo'&&!st.on[i.id])||(flt==='buy'&&i.f.includes(B)&&!st.on[i.id])||(flt==='cab'&&/[Cc]/.test(i.g))||(flt==='hold'&&/[KL]/.test(i.g)));
+if(flt!=='all'&&!shown.length)return '';
+return `<section><h2>${c[0]}<small>${d}/${list.length}</small></h2><ul>${shown.map(i=>`<li class="${st.on[i.id]?'on':''}"><input type="checkbox" id="c${i.id}" data-id="${i.id}" ${st.on[i.id]?'checked':''}><label for="c${i.id}"><span class="t">${esc(i.t)}</span>${i.f.includes(B)?'<span class="tag tb">ต้องซื้อ</span>':''}${i.g?`<span class="lg ${LT[i.g][0]}">${LT[i.g][1]}</span>`:''}${i.n?`<span class="n">${esc(i.n)}</span>`:''}</label>${i.x?`<button class="del" data-del="${i.id}" aria-label="ลบ ${esc(i.t)}">×</button>`:''}</li>`).join('')||'<li class="empty">ครบแล้ว</li>'}</ul></section>`}).join('')||'<p class="empty">ไม่มีรายการที่ค้างอยู่ 🎉</p>';
+const p=tot?Math.round(done/tot*100):0;
+document.getElementById('pct').textContent=p+'%';
+document.getElementById('cnt').textContent=done+'/'+tot;
+document.getElementById('buy').textContent=buy;
+document.getElementById('mt').style.width=p+'%';
+}
+grid.addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;if(e.target.checked)st.on[id]=1;else delete st.on[id];save();render()});
+grid.addEventListener('click',e=>{const id=e.target.dataset&&e.target.dataset.del;if(!id)return;st.extra=st.extra.filter(x=>x.id!==id);delete st.on[id];save();render()});
+document.querySelectorAll('.bar [data-f]').forEach(b=>b.addEventListener('click',()=>{flt=b.dataset.f;document.querySelectorAll('.bar [data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));render()}));
+const rs=document.getElementById('reset');let armed=0;
+rs.addEventListener('click',()=>{if(!armed){armed=1;rs.textContent='กดอีกครั้งเพื่อยืนยัน';setTimeout(()=>{armed=0;rs.textContent='ล้างที่ติ๊ก'},3000);return}armed=0;rs.textContent='ล้างที่ติ๊ก';st.on={};save();render()});
+document.getElementById('addc').innerHTML=CATS.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join('');
+document.getElementById('addf').addEventListener('submit',e=>{e.preventDefault();const t=document.getElementById('addt');const v=t.value.trim();if(!v)return;st.extra.push({id:'x'+Date.now(),c:+document.getElementById('addc').value,t:v});t.value='';save();render()});
+const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());const dep=new Date(2026,11,7);const dd=Math.round((dep-today)/864e5);
+const de=document.getElementById('days'),dl=document.getElementById('dl');
+if(dd>0){de.textContent=dd}else if(dd===0){de.textContent='วันนี้';dl.textContent='บินแล้ว!'}else{de.textContent='✈';dl.textContent='เดินทางอยู่'}
+let s=7,g='';const r=()=>(s=s*16807%2147483647)/2147483647;
+for(let x=0;x<1200;){const w=18+r()*34,h=40+r()*110;g+=`<rect x="${x.toFixed(0)}" y="${(240-h).toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}"/>`;x+=w+4+r()*10}
+document.getElementById('city').innerHTML=g;
+render();
+}
+</script>
+</body>
+</html>
