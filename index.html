@@ -71,9 +71,8 @@ form input,form select{font:16px Sarabun,sans-serif;min-height:44px;padding:0 12
 <div id="sync-off">
 <p>เก็บข้อมูลทุกทริป (เช็กลิสต์ แผน ก่อนบิน ค่าใช้จ่าย) ไว้ใน Gist ส่วนตัวในบัญชี GitHub ของคุณ แล้วใส่ token เดียวกันในทุกเครื่อง</p>
 <ol>
-<li>เปิด <a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=Travel%20app%20sync" target="_blank" rel="noopener">github.com/settings/tokens/new</a> (token แบบ classic)</li>
-<li>ติ๊กสิทธิ์ <b>gist</b> อย่างเดียว ตั้งวันหมดอายุตามต้องการ แล้วกด Generate token</li>
-<li>คัดลอก token (ขึ้นต้นด้วย ghp_) มาวางด้านล่าง</li>
+<li>เปิด <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">สร้าง Fine-grained token</a> · Repository access: <b>Public repositories</b> · Permissions → Account → <b>Gists: Read and write</b> แล้วกด Generate token<br><small>หรือใช้ <a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=Travel%20app%20sync" target="_blank" rel="noopener">token แบบ classic</a> ติ๊กแค่ <b>gist</b></small></li>
+<li>คัดลอก token (ขึ้นต้นด้วย github_pat_ หรือ ghp_) มาวางด้านล่าง ใช้ token เดียวกันทุกเครื่อง</li>
 </ol>
 <form class="row" id="syncf" novalidate style="display:flex;border:0;padding:0;background:none;margin:0"><input id="tok" type="password" autocomplete="off" placeholder="วาง token ที่นี่" aria-label="GitHub token"><button type="submit">เชื่อมต่อ</button></form>
 <p class="err" id="syncerr" hidden style="margin-top:8px"></p>
