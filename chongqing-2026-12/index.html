@@ -105,6 +105,8 @@ li.on .tb{display:none}
 .it{grid-column:1/-1;margin-top:10px;border-top:1px solid var(--line);padding-top:6px}
 .it h3{font:700 16px Prompt,sans-serif;margin:10px 0 4px}
 .it ol{list-style:none;margin:0;padding:0}
+.it li.np{grid-template-columns:minmax(0,1fr)}
+.it li.np .dt{grid-column:1}
 .it li{display:grid;grid-template-columns:6.6em minmax(0,1fr);gap:2px 12px;padding:8px 0;border-top:1px solid var(--line)}
 .it li:first-child{border-top:0}
 .it .tm{font-weight:600;font-size:14px;padding-top:2px;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -239,24 +241,33 @@ const KEY='cq-checklist-v1';
 let st={on:{},extra:[]};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)st=s;else CATS.forEach((c,ci)=>c[1].forEach((it,ii)=>{if(it[3])st.on[ci+'-'+ii]=1}))}catch(e){CATS.forEach((c,ci)=>c[1].forEach((it,ii)=>{if(it[3])st.on[ci+'-'+ii]=1}))}
 st.extra=st.extra||[];st.todo=st.todo||{};st.notes=st.notes||{};
-const ITIN={12:{stops:[
-['08:30','อาหารเช้า เสี่ยวเมี่ยน','小面','บะหมี่เผ็ดสไตล์ฉงชิ่ง ร้านใกล้โรงแรม'],
-['09:15–11:00','ฉือชี่โข่ว','磁器口古镇','เมืองเก่าริมแม่น้ำ ของกิน ของฝาก ไปเช้าก่อนคนแน่น'],
-['11:30–12:00','สถานีหลี่จื่อปา','李子坝站','ดูรถไฟฟ้าสาย 2 วิ่งทะลุตึก จุดชมวิวอยู่ด้านล่างสถานี'],
-['12:00–13:00','อาหารกลางวัน','','แถวหลี่จื่อปา'],
-['13:15–15:00','พิพิธภัณฑ์สามโตรก + หอประชุมประชาชน','三峡博物馆','อยู่ตรงข้ามกัน พกพาสปอร์ต · ในร่ม เผื่อฝนตก'],
-['15:30–17:00','สือปาที → เจี่ยฟ่างเปย','十八梯','ย่านบันไดเก่า แล้วเดินถนนคนเดินใจกลางเมือง'],
-['17:00–18:00','กระเช้าข้ามแม่น้ำแยงซี','长江索道','วันเสาร์คิวอาจ 1 ชม.+ ถ้ายาวเกินข้ามได้'],
-['18:30–20:00','หม้อไฟฉงชิ่ง','火锅','สั่งเผ็ดน้อย 微辣 หรือหม้อแบ่งครึ่ง 鸳鸯锅'],
-['20:00–21:30','หงหยาต้ง','洪崖洞','ตึกริมผาเปิดไฟ ถ่ายรูปจากสะพาน 千厮门大桥 ฝั่งตรงข้าม']],
-extra:[['ล่องเรือชมวิวแม่น้ำกลางคืน','两江游','เรือออกแถวเฉาเทียนเหมิน ~1 ชม.'],['จุดชมวิวหนานซาน','南山一棵树观景台','วิวเมืองจากบนเขา แท็กซี่ ~30 นาที']],
-tips:['รถไฟฟ้าสแกน Alipay ได้ · ใช้ Amap นำทาง (เมืองหลายชั้น)','ใส่เสื้อหลายชั้น รองเท้าเดินสบาย พกร่ม','พกยาช่วยย่อย / ยาแก้ท้องเสีย','เช็กเวลาเปิด-ปิด / การจอง ใน Amap หรือ Trip.com ก่อนไป']}};
+const ITIN={
+7:{secs:[['บ่าย – ดึก',[
+['วัดหลัวฮั่น (Luohan Temple)','罗汉寺','ไหว้พระเสริมสิริมงคล'],
+['Wa Dingding Cafe','','คาเฟ่เห็นวิววัด'],
+['Bei Cang Road','北仓文创街区','ย่านถ่ายรูปสุดชิค'],
+['Yiyan Chongqing Quanjing Kaoroucan Pub (One Eye Bar)','','ร้านอาหารวิวเมือง สไตล์ cyber punk']]]],
+tips:['วันแรกเพิ่งลงเครื่อง เก็บกระเป๋าที่โรงแรมก่อนออกไปเที่ยว']},
+8:{secs:[['ช่วงเย็น',[['กวนอินเฉียว (Guanyinqiao)','观音桥','ถนนคนเดินของวัยรุ่น · ถ่ายรูปกับป้าย 我在重庆']]]]},
+9:{secs:[['ช่วงเย็น',[['ถนนของกินฉงชิ่ง (Haochi Street)','重庆好吃街','ถนนของกินแสนอร่อย']]]]},
+10:{secs:[['ช่วงเย็น',[['ถนนเก่าหลงเหมินเฮ่า (Longmenhao Old Street)','龙门浩老街','เมืองเก่า ร้านอาหาร คาเฟ่']]]]},
+11:{secs:[['ช่วงเย็น – ดึก',[['Nine Street','九街','ย่านสังสรรค์ของวัยรุ่น เริ่มคึกคักตอน 22:00']]]],
+tips:['พรุ่งนี้เที่ยวเต็มวัน อย่ากลับดึกเกินไป']},
+12:{secs:[
+['เช้า 09:00 – 11:30',[['พิพิธภัณฑ์สามโตรก (Three Gorges Museum)','三峡博物馆','มิวเซียมเล่าความหลังของคนฉงชิ่ง · พกพาสปอร์ต'],['หอประชุมประชาชน (Great Hall of the People)','人民大礼堂','จัตุรัสกลางเมือง อยู่ตรงข้ามพิพิธภัณฑ์']]],
+['บ่าย 12:00 – 16:30',[['Erchang Culture and Creative Park','二厂文创公园','ย่านถ่ายรูปสุดชิค']]],
+['เย็น 17:00 – 19:30',[['เขาหนานซาน (Nanshan)','南山风景区','กินหม้อไฟวิวเมืองยามเย็น · สั่งเผ็ดน้อย 微辣']]],
+['ค่ำ 19:45 – 21:00',[['ถนนหนานปิน (Nanbin Road)','南滨路','จับจองที่ดูการแสดงโดรนและไฟริมน้ำ เห็นวิวหงหยาต้งฝั่งตรงข้าม']]]],
+tips:['จากหนานซานลงมาหนานปินใช้แท็กซี่ประมาณ 20–30 นาที เผื่อเวลาด้วย','เช็กก่อนว่าคืนนั้นมีการแสดงโดรนไหม เพราะไม่ได้มีทุกคืน','ใส่เสื้อหลายชั้น บนเขาและริมน้ำตอนค่ำลมแรง']},
+13:{secs:[
+['เช้า 09:00 – 11:00',[['โบสถ์เซนต์โจเซฟ (Cathedral of St Joseph)','若瑟堂','โบสถ์คาทอลิกเก่าแก่กลางเมือง เดินเล่นรอบๆ']]],
+['บ่าย 12:00 – 16:30',[['Raffles City Chongqing','重庆来福士','จุดถ่ายรูปหลังตึกแลนด์มาร์คฉงชิ่ง'],['จัตุรัสเฉาเทียนเหมิน (Chaotianmen Square)','朝天门广场','จุดเช็กอิน วิวสะพานแดง']]],
+['เย็น 17:00 – 20:20',[['Deyi World','得意世界','โซน cyber punk เมืองแสงสี ถนนคนเดิน ของกิน']]]],
+tips:['เช็กเวลาบินก่อน แล้วเผื่อเวลาไปสนามบิน','ฝากกระเป๋าไว้ที่โรงแรมหลังเช็กเอาต์','ของฝากที่เป็นของเหลว เช่น ซุปหม้อไฟ ต้องใส่กระเป๋าโหลด']}};
 const amap=z=>`<a href="https://uri.amap.com/search?keyword=${encodeURIComponent(z)}&city=%E9%87%8D%E5%BA%86" target="_blank" rel="noopener" aria-label="เปิด ${z} ใน Amap">${z} ↗</a>`;
 const itin=n=>{const x=ITIN[n];if(!x)return '';
-return `<div class="it"><h3>แผนเที่ยว</h3><ol>${x.stops.map(s=>`<li><span class="tm">${s[0]}</span><span class="pl">${esc(s[1])}${s[2]?amap(s[2]):''}</span><span class="dt">${esc(s[3])}</span></li>`).join('')}</ol>
-<h3>ถ้ายังมีแรง (เลือก 1)</h3><ol>${x.extra.map(s=>`<li><span class="tm">21:30+</span><span class="pl">${esc(s[0])}${amap(s[1])}</span><span class="dt">${esc(s[2])}</span></li>`).join('')}</ol>
-<h3>ทิป</h3><ul class="tips">${x.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`};
-const DAYS=[[7,'จ.','ชุดเดินทาง: ใส่สบาย ถือโค้ทขึ้นเครื่อง','บินไปฉงชิ่ง'],[8,'อ.','ชุดทำงาน','ทำงาน'],[9,'พ.','ชุดทำงาน','ทำงาน'],[10,'พฤ.','สูท + ชุดทำงาน','ทำงาน'],[11,'ศ.','ชุดทำงาน','ทำงาน'],[12,'ส.','ชุดเที่ยว','วันเที่ยว · ฉือชี่โข่ว → หลี่จื่อปา → พิพิธภัณฑ์ → กระเช้า → หม้อไฟ → หงหยาต้ง'],[13,'อา.','ชุดกลับบ้าน','บินกลับ · ของฝากที่เป็นของเหลว เช่น ซุปหม้อไฟ ต้องโหลด']];
+return `<div class="it">${x.secs.map(([lab,ps])=>`<h3>${esc(lab)}</h3><ol>${ps.map(s=>`<li class="np"><span class="pl">${esc(s[0])}${s[1]?amap(s[1]):''}</span><span class="dt">${esc(s[2])}</span></li>`).join('')}</ol>`).join('')}${x.tips?`<h3>ทิป</h3><ul class="tips">${x.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}</div>`};
+const DAYS=[[7,'จ.','ชุดเดินทาง: ใส่สบาย ถือโค้ทขึ้นเครื่อง','บินไปฉงชิ่ง · บ่าย–ดึก วัดหลัวฮั่น → เป่ยชาง → One Eye Bar'],[8,'อ.','ชุดทำงาน','ช่วงเย็น · กวนอินเฉียว'],[9,'พ.','ชุดทำงาน','ช่วงเย็น · ถนนของกินฉงชิ่ง'],[10,'พฤ.','สูท + ชุดทำงาน','ช่วงเย็น · ถนนเก่าหลงเหมินเฮ่า'],[11,'ศ.','ชุดทำงาน','ช่วงเย็น–ดึก · Nine Street'],[12,'ส.','ชุดเที่ยว','เที่ยวเต็มวัน · พิพิธภัณฑ์ → Erchang → หม้อไฟหนานซาน → โดรนหนานปิน'],[13,'อา.','ชุดกลับบ้าน','เที่ยว + บินกลับ · โบสถ์ → Raffles City → Deyi World']];
 const TODO=[['ผูกบัตรกับ Alipay / WeChat','ลองสแกนจ่ายดู 1 ครั้ง'],['แจ้งธนาคารว่าจะใช้บัตรต่างประเทศ',''],['แลกเงินหยวนสด 500–1,000 หยวน',''],['ซื้อและติดตั้ง eSIM / ซิมโรมมิ่ง','ใช้ LINE / Google ได้โดยไม่ต้องมี VPN'],['โหลดแอป Amap, DiDi, Google Translate','ดาวน์โหลดภาษาจีนไว้ใช้ออฟไลน์'],['กรอกบัตรขาเข้า (Arrival Card)','ออนไลน์ หรือที่สนามบิน'],['ถ่ายรูปพาสปอร์ตเก็บในมือถือ',''],['เช็กกฎพาวเวอร์แบงก์ของสายการบิน','ต้องมี 3C ไม่เกิน 100Wh'],['ซื้อประกันเดินทาง','ไม่บังคับ แต่แนะนำ'],['ไม่พกไฟแช็ก / ไม้ขีดไฟ','จีนห้ามทั้งถือขึ้นและโหลด']];
 let flt='all';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -297,7 +308,7 @@ todoUl.innerHTML=TODO.map((t,i)=>`<li class="${st.todo[i]?'on':''}"><input type=
 document.getElementById('tdn').textContent=d+'/'+TODO.length;document.getElementById('tc3').textContent=d+'/'+TODO.length}
 todoUl.addEventListener('change',e=>{const i=e.target.dataset.td;if(i==null)return;if(e.target.checked)st.todo[i]=1;else delete st.todo[i];save();renderTodo()});
 const dl2=document.getElementById('days-list');
-dl2.innerHTML=DAYS.map(d=>`<div class="day${d[0]===12?' off wide':''}"><div class="dn"><b>${d[0]}</b><span>${d[1]} ธ.ค.</span></div><div class="dp">${esc(d[3])}</div><div class="do">${esc(d[2])}</div><div><input id="note${d[0]}" data-note="${d[0]}" placeholder="เวลาบิน / นัด / หมายเหตุ" aria-label="หมายเหตุวันที่ ${d[0]}"></div>${itin(d[0])}</div>`).join('');
+dl2.innerHTML=DAYS.map(d=>`<div class="day${d[0]===12?' off':''}"><div class="dn"><b>${d[0]}</b><span>${d[1]} ธ.ค.</span></div><div class="dp">${esc(d[3])}</div><div class="do">${esc(d[2])}</div><div><input id="note${d[0]}" data-note="${d[0]}" placeholder="เวลาบิน / นัด / หมายเหตุ" aria-label="หมายเหตุวันที่ ${d[0]}"></div>${itin(d[0])}</div>`).join('');
 dl2.querySelectorAll('[data-note]').forEach(x=>{x.value=st.notes[x.dataset.note]||'';x.addEventListener('input',()=>{st.notes[x.dataset.note]=x.value;save()})});
 function route(){const v=['list','plan','todo','money'].includes(location.hash.slice(1))?location.hash.slice(1):'list';
 document.querySelectorAll('.view').forEach(x=>x.hidden=x.id!=='v-'+v);
