@@ -2,7 +2,7 @@
 
 แอปเช็กลิสต์และแผนการเดินทาง เปิดในมือถือแล้ว "เพิ่มไปยังหน้าจอโฮม" ใช้เหมือนแอปได้
 
-เปิดใช้งาน: https://changan-cps.github.io/travel/ (ต้องเปิด GitHub Pages ก่อน: Settings → Pages → Deploy from a branch → `main` / `/ (root)`)
+เปิดใช้งาน: https://changan-cps.github.io/TRAVEL/ (ต้องเปิด GitHub Pages ก่อน: Settings → Pages → Deploy from a branch → `main` / `/ (root)`)
 
 | ทริป | วันที่ | แอป |
 |---|---|---|
