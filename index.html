@@ -95,7 +95,7 @@ const MO=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.�
 const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
 const fmt=(s,e)=>{const a=pd(s),b=pd(e);return a.getMonth()===b.getMonth()&&a.getFullYear()===b.getFullYear()?`${a.getDate()}–${b.getDate()} ${MO[b.getMonth()]} ${b.getFullYear()}`:`${a.getDate()} ${MO[a.getMonth()]} – ${b.getDate()} ${MO[b.getMonth()]} ${b.getFullYear()}`};
 const now=new Date(),td=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
-const all=[{name:'ฉงชิ่ง',start:'2026-12-07',end:'2026-12-13',type:'work',href:'chongqing-2026-12/',m:'เช็กลิสต์ · แผน · ก่อนบิน · ค่าใช้จ่าย'}]
+const all=[{name:'ฉงชิ่ง',start:'2026-12-07',end:'2026-12-14',type:'work',href:'chongqing-2026-12/',m:'เช็กลิสต์ · แผน · ก่อนบิน · ค่าใช้จ่าย'}]
 .concat(db.trips.map(t=>{const n=t.items.length,d=t.items.filter(i=>i.on).length;return{name:t.name,start:t.start,end:t.end,type:t.type,href:'trip.html?id='+encodeURIComponent(t.id),m:`เก็บของแล้ว ${d}/${n}`}}));
 const card=t=>`<a class="trip${t.end<td?' past':''}" href="${esc(t.href)}"><div><b>${esc(t.name)}</b><span class="m">${t.type==='work'?'ทริปทำงาน':'ทริปเที่ยว'} · ${esc(t.m)}</span></div><span class="d">${fmt(t.start,t.end)}</span></a>`;
 const up=all.filter(t=>t.end>=td).sort((a,b)=>a.start<b.start?-1:1),past=all.filter(t=>t.end<td).sort((a,b)=>a.start>b.start?-1:1);
