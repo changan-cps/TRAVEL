@@ -51,7 +51,7 @@ const n2=v=>v.toLocaleString('th-TH',{minimumFractionDigits:0,maximumFractionDig
 const SYM={CNY:'¥',JPY:'¥',USD:'$',EUR:'€',GBP:'£',KRW:'₩',HKD:'HK$',TWD:'NT$',SGD:'S$',VND:'₫',MYR:'RM',THB:'฿'};
 window.mountExpenses=function(el,key,opt){
 const C=(opt.cur||'CNY').toUpperCase(),S=SYM[C]||C+' ',local=C!=='THB';
-const K='travel-exp-'+key;const DEF={CNY:4.8,JPY:0.23,USD:34,EUR:38,GBP:44,KRW:0.024,HKD:4.4,TWD:1.05,SGD:26,VND:0.0013,MYR:7.6};let st={rate:opt.rate||DEF[C]||1,cur:C,list:[]};
+const K='travel-exp-'+key;const DEF={CNY:4.8,JPY:0.23,USD:34,EUR:38,GBP:44,KRW:0.024,HKD:4.4,TWD:1.05,SGD:26,VND:0.0013,MYR:7.6};let st={rate:opt.rate||DEF[C]||1,cur:C,list:[],del:[]};
 try{const s=JSON.parse(localStorage.getItem(K)||'null');if(s)st=Object.assign(st,s)}catch(e){}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
 const now=new Date(),td=ds(now);const defDate=()=>(td>=opt.start&&td<=opt.end)?td:opt.start;
@@ -80,8 +80,8 @@ let last=null;
 f.addEventListener('submit',e=>{e.preventDefault();const amt=parseFloat(f.amt.value);if(!(amt>0)){f.amt.focus();return}
 st.list.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),ty:f.ty.value,amt,cur:f.cur.value,cat:f.cat.value,pay:f.ty.value==='in'?'':f.pay.value,date:f.date.value||defDate(),note:f.note.value.trim(),at:new Date().toISOString()});
 f.amt.value='';f.note.value='';save();render();f.amt.focus()});
-q('list').addEventListener('click',e=>{const id=e.target.dataset&&e.target.dataset.x;if(!id)return;last=st.list.find(x=>x.id===id);st.list=st.list.filter(x=>x.id!==id);save();render();q('undo').hidden=false});
-q('undo').addEventListener('click',()=>{if(last){st.list.push(last);last=null;save();render()}q('undo').hidden=true});
+q('list').addEventListener('click',e=>{const id=e.target.dataset&&e.target.dataset.x;if(!id)return;last=st.list.find(x=>x.id===id);st.list=st.list.filter(x=>x.id!==id);st.del=(st.del||[]).concat(id);save();render();q('undo').hidden=false});
+q('undo').addEventListener('click',()=>{if(last){st.list.push(last);st.del=(st.del||[]).filter(d=>d!==last.id);last=null;save();render()}q('undo').hidden=true});
 q('csv').addEventListener('click',()=>{const rows=[['วันที่','ประเภท','หมวด','รายละเอียด','จ่ายด้วย','จำนวน','สกุลเงิน','บาท (เรท '+st.rate+')']];
 [...st.list].sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.at<b.at?-1:1).forEach(x=>rows.push([x.date,x.ty==='in'?'รายรับ':'รายจ่าย',x.cat,x.note,x.pay,x.amt,x.cur,thb(x).toFixed(2)]));
 const csv='﻿'+rows.map(r=>r.map(c=>{c=String(c);if(/^[=+\-@]/.test(c))c="'"+c;return /[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(',')).join('\n');

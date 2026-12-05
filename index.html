@@ -8,6 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ทริป">
+<script src="sync.js"></script>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="chongqing-2026-12/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="chongqing-2026-12/icon-180.png">
@@ -37,6 +38,15 @@ form input,form select{font:16px Sarabun,sans-serif;min-height:44px;padding:0 12
 .err{color:#b3200f;font-size:15px;margin:0}
 .acts{display:flex;gap:8px;flex-wrap:wrap}
 .note{color:var(--mute);font-size:14px;margin-top:24px}
+.sync{margin-top:32px;border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--panel)}
+.sync h2{margin:0 0 6px;color:var(--ink)}
+.sync p{margin:0 0 12px}
+.sync ol{margin:0 0 12px;padding-left:20px}
+.sync li{margin-bottom:4px}
+.sync .row{display:flex;gap:8px;flex-wrap:wrap}
+.sync input{flex:1 1 240px;font:16px Sarabun,sans-serif;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.sync .st{font-weight:600}
+.sync a{color:var(--red)}
 @media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}a.trip{flex-wrap:wrap}}
 </style>
 </head>
@@ -56,7 +66,25 @@ form input,form select{font:16px Sarabun,sans-serif;min-height:44px;padding:0 12
 </form>
 <h2>ทริปที่กำลังจะไป</h2><div id="up"></div>
 <h2 id="pasth" hidden>ทริปที่ผ่านมา</h2><div id="past"></div>
-<p class="note">ทริปที่สร้าง สิ่งที่ติ๊ก และค่าใช้จ่าย จะบันทึกไว้ในเบราว์เซอร์ของเครื่องนี้</p>
+<section class="sync" id="sync" aria-labelledby="synch">
+<h2 id="synch">ซิงก์ข้ามเครื่อง</h2>
+<div id="sync-off">
+<p>เก็บข้อมูลทุกทริป (เช็กลิสต์ แผน ก่อนบิน ค่าใช้จ่าย) ไว้ใน Gist ส่วนตัวในบัญชี GitHub ของคุณ แล้วใส่ token เดียวกันในทุกเครื่อง</p>
+<ol>
+<li>เปิด <a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=Travel%20app%20sync" target="_blank" rel="noopener">github.com/settings/tokens/new</a> (token แบบ classic)</li>
+<li>ติ๊กสิทธิ์ <b>gist</b> อย่างเดียว ตั้งวันหมดอายุตามต้องการ แล้วกด Generate token</li>
+<li>คัดลอก token (ขึ้นต้นด้วย ghp_) มาวางด้านล่าง</li>
+</ol>
+<form class="row" id="syncf" novalidate style="display:flex;border:0;padding:0;background:none;margin:0"><input id="tok" type="password" autocomplete="off" placeholder="วาง token ที่นี่" aria-label="GitHub token"><button type="submit">เชื่อมต่อ</button></form>
+<p class="err" id="syncerr" hidden style="margin-top:8px"></p>
+</div>
+<div id="sync-on" hidden>
+<p class="st" id="syncst"></p>
+<div class="row"><button type="button" id="syncnow">ซิงก์ตอนนี้</button><button type="button" class="ghost" id="syncoff">ยกเลิกการเชื่อมต่อในเครื่องนี้</button></div>
+</div>
+<p class="note" style="margin:12px 0 0">token เก็บไว้ในเครื่องนี้เท่านั้น · Gist แบบ secret ไม่แสดงในโปรไฟล์ แต่ใครได้ลิงก์ Gist ก็เปิดอ่านได้ · ถ้าแก้รายการเดียวกันจากสองเครื่องพร้อมกัน อันที่บันทึกทีหลังจะทับ (ค่าใช้จ่ายรวมกันได้ ไม่ทับ)</p>
+</section>
+<p class="note" id="localnote">ถ้ายังไม่ได้เชื่อมต่อ ข้อมูลจะอยู่ในเบราว์เซอร์ของเครื่องนี้เท่านั้น</p>
 </div></main>
 <script>
 {
@@ -94,6 +122,14 @@ if(bad){er.textContent=bad;er.hidden=false;return}
 const type=document.getElementById('ft').value,nights=Math.round((pd(en)-pd(s))/864e5);
 const t={id:uid(),name,start:s,end:en,type,cur:document.getElementById('fc').value,items:document.getElementById('fw').checked?base(type,nights):[],todo:TODO.map(x=>({id:uid(),t:x,on:false})),days:{}};
 db.trips.push(t);save();location.href='trip.html?id='+encodeURIComponent(t.id)});
+if(window.TravelSync){const off=document.getElementById('sync-off'),onv=document.getElementById('sync-on'),st=document.getElementById('syncst'),er=document.getElementById('syncerr');
+const T={idle:'เชื่อมต่อแล้ว',syncing:'กำลังซิงก์…',ok:'ซิงก์แล้ว',offline:'ออฟไลน์ จะซิงก์เมื่อกลับมาออนไลน์',error:'ซิงก์ไม่สำเร็จ'};
+TravelSync.onChange(x=>{off.hidden=x.on;document.getElementById('localnote').hidden=x.on;onv.hidden=!x.on;if(x.on){let t=T[x.state]||'';if(x.last)t+=' · ล่าสุด '+new Date(x.last).toLocaleString('th-TH',{dateStyle:'short',timeStyle:'short'});if(x.state==='error'&&x.err)t+=' · '+x.err;st.textContent=t}});
+document.getElementById('syncf').addEventListener('submit',async e=>{e.preventDefault();const v=document.getElementById('tok').value.trim();if(!v){er.textContent='วาง token ก่อน';er.hidden=false;return}
+er.hidden=true;const btn=e.target.querySelector('button');btn.disabled=true;btn.textContent='กำลังเชื่อมต่อ…';const r=await TravelSync.connect(v);btn.disabled=false;btn.textContent='เชื่อมต่อ';
+if(!r.ok){er.textContent='เชื่อมต่อไม่สำเร็จ: '+r.err;er.hidden=false}else document.getElementById('tok').value=''});
+document.getElementById('syncnow').addEventListener('click',()=>TravelSync.sync());
+let armed=0;const so=document.getElementById('syncoff');so.addEventListener('click',()=>{if(!armed){armed=1;so.textContent='กดอีกครั้งเพื่อยืนยัน';setTimeout(()=>{armed=0;so.textContent='ยกเลิกการเชื่อมต่อในเครื่องนี้'},3000);return}TravelSync.disconnect()});}
 }
 </script>
 </body>
